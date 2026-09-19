@@ -1,0 +1,313 @@
+$date
+	Sat Sep 19 19:38:05 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module tb_axi_apb $end
+$var wire 1 ! s_axi_wready $end
+$var wire 1 " s_axi_rvalid $end
+$var wire 2 # s_axi_rresp [1:0] $end
+$var wire 32 $ s_axi_rdata [31:0] $end
+$var wire 1 % s_axi_bvalid $end
+$var wire 2 & s_axi_bresp [1:0] $end
+$var wire 1 ' s_axi_awready $end
+$var wire 1 ( s_axi_arready $end
+$var wire 1 ) pwrite $end
+$var wire 32 * pwdata [31:0] $end
+$var wire 4 + pstrb [3:0] $end
+$var wire 1 , psel $end
+$var wire 1 - penable $end
+$var wire 32 . paddr [31:0] $end
+$var parameter 32 / ADDR_WIDTH $end
+$var parameter 32 0 DATA_WIDTH $end
+$var reg 1 1 clk $end
+$var reg 32 2 prdata [31:0] $end
+$var reg 1 3 pready $end
+$var reg 1 4 pslverr $end
+$var reg 1 5 rst $end
+$var reg 32 6 s_axi_araddr [31:0] $end
+$var reg 1 7 s_axi_arvalid $end
+$var reg 32 8 s_axi_awaddr [31:0] $end
+$var reg 1 9 s_axi_awvalid $end
+$var reg 1 : s_axi_bready $end
+$var reg 1 ; s_axi_rready $end
+$var reg 32 < s_axi_wdata [31:0] $end
+$var reg 4 = s_axi_wstrb [3:0] $end
+$var reg 1 > s_axi_wvalid $end
+$scope module dut $end
+$var wire 1 1 clk $end
+$var wire 32 ? prdata [31:0] $end
+$var wire 1 3 pready $end
+$var wire 1 4 pslverr $end
+$var wire 1 5 rst $end
+$var wire 32 @ s_axi_araddr [31:0] $end
+$var wire 1 7 s_axi_arvalid $end
+$var wire 32 A s_axi_awaddr [31:0] $end
+$var wire 1 9 s_axi_awvalid $end
+$var wire 1 : s_axi_bready $end
+$var wire 1 ; s_axi_rready $end
+$var wire 32 B s_axi_wdata [31:0] $end
+$var wire 4 C s_axi_wstrb [3:0] $end
+$var wire 1 > s_axi_wvalid $end
+$var parameter 32 D ADDR_WIDTH $end
+$var parameter 32 E DATA_WIDTH $end
+$var reg 32 F araddr_reg [31:0] $end
+$var reg 1 G aw_received $end
+$var reg 32 H awaddr_reg [31:0] $end
+$var reg 32 I paddr [31:0] $end
+$var reg 1 - penable $end
+$var reg 1 , psel $end
+$var reg 4 J pstrb [3:0] $end
+$var reg 32 K pwdata [31:0] $end
+$var reg 1 ) pwrite $end
+$var reg 1 ( s_axi_arready $end
+$var reg 1 ' s_axi_awready $end
+$var reg 2 L s_axi_bresp [1:0] $end
+$var reg 1 % s_axi_bvalid $end
+$var reg 32 M s_axi_rdata [31:0] $end
+$var reg 2 N s_axi_rresp [1:0] $end
+$var reg 1 " s_axi_rvalid $end
+$var reg 1 ! s_axi_wready $end
+$var reg 3 O state [2:0] $end
+$var reg 1 P w_received $end
+$var reg 32 Q wdata_reg [31:0] $end
+$var reg 4 R wstrb_reg [3:0] $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+b100000 E
+b100000 D
+b100000 0
+b100000 /
+$end
+#0
+$dumpvars
+bx R
+bx Q
+xP
+bx O
+bx N
+bx M
+bx L
+b0 K
+b0 J
+b0 I
+bx H
+xG
+bx F
+b0 C
+b0 B
+b0 A
+b0 @
+b0 ?
+0>
+b0 =
+b0 <
+0;
+0:
+09
+b0 8
+07
+b0 6
+15
+04
+03
+b0 2
+01
+b0 .
+0-
+0,
+b0 +
+b0 *
+0)
+0(
+0'
+bx &
+x%
+bx $
+bx #
+x"
+0!
+$end
+#5000
+1(
+1!
+1'
+0"
+b0 #
+b0 N
+b0 $
+b0 M
+0%
+b0 &
+b0 L
+0P
+0G
+b0 F
+b0 R
+b0 Q
+b0 H
+b0 O
+11
+#10000
+01
+#15000
+11
+#20000
+01
+05
+#25000
+1>
+b1111 =
+b1111 C
+b11011110101011011011111011101111 <
+b11011110101011011011111011101111 B
+19
+b1000000000000 8
+b1000000000000 A
+11
+#30000
+01
+#35000
+0(
+0!
+0'
+1,
+1)
+b1111 +
+b1111 J
+b11011110101011011011111011101111 *
+b11011110101011011011111011101111 K
+b1000000000000 .
+b1000000000000 I
+0>
+09
+b1 O
+1P
+b1111 R
+b11011110101011011011111011101111 Q
+1G
+b1000000000000 H
+11
+#40000
+01
+#45000
+1-
+1,
+1)
+b1111 +
+b1111 J
+b11011110101011011011111011101111 *
+b11011110101011011011111011101111 K
+b1000000000000 .
+b1000000000000 I
+b10 O
+11
+#50000
+01
+#55000
+13
+11
+#60000
+01
+#65000
+1:
+0-
+0,
+0)
+b0 +
+b0 J
+b0 *
+b0 K
+b0 .
+b0 I
+b11 O
+1%
+11
+#70000
+01
+#75000
+1(
+1!
+1'
+03
+b0 O
+0P
+0G
+0%
+0:
+11
+#80000
+01
+#85000
+17
+b1000000000000 6
+b1000000000000 @
+11
+#90000
+01
+#95000
+0(
+0!
+0'
+1,
+b1000000000000 .
+b1000000000000 I
+b100 O
+b1000000000000 F
+07
+11
+#100000
+01
+#105000
+1-
+1,
+b1000000000000 .
+b1000000000000 I
+b101 O
+11
+#110000
+01
+#115000
+b10010001101000101011001111000 2
+b10010001101000101011001111000 ?
+13
+11
+#120000
+01
+#125000
+1;
+0-
+0,
+b0 .
+b0 I
+b110 O
+1"
+b10010001101000101011001111000 $
+b10010001101000101011001111000 M
+11
+#130000
+01
+#135000
+1(
+1!
+1'
+03
+b0 O
+0"
+0;
+11
+#140000
+01
+#145000
+11
+#150000
+01
+#155000
+11
