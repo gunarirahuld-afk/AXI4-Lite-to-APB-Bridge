@@ -73,7 +73,10 @@ module axi_apb_bridge #(
         if (state == IDLE) begin
             s_axi_awready = !aw_received;
             s_axi_wready  = !w_received;
-            s_axi_arready = !aw_received && !w_received;
+            // Do not accept a read while any write is pending or being offered,
+            // otherwise an AR handshake could be dropped when the write wins.
+            s_axi_arready = !aw_received && !w_received &&
+                            !s_axi_awvalid && !s_axi_wvalid;
         end
     end
 

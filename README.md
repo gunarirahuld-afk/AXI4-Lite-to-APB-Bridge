@@ -1,69 +1,41 @@
-# AXI4-Lite to APB Bridge
+# AXI4-Lite to APB Bridge (SystemVerilog)
 
-## Overview
-
-This project implements a 32-bit AXI4-Lite to APB bridge using SystemVerilog RTL. The bridge converts AXI4-Lite read and write transactions into APB transactions and returns the APB response to the AXI4-Lite interface.
+A 32-bit bridge that converts AXI4-Lite read and write transactions into APB setup/access transfers and returns the APB response (including `PSLVERR` as `SLVERR`) on the AXI side.
 
 ## Features
 
-- 32-bit AXI4-Lite interface
-- 32-bit APB interface
-- AXI4-Lite read and write transactions
-- APB Setup and Access phases
-- AXI write response handling
-- AXI read response handling
-- APB ready and error response handling
-- SystemVerilog RTL design
-- Functional simulation
-- VCD waveform generation
-- GTKWave waveform verification
-- Yosys RTL synthesis
-- RTL schematic generation
+- Parameterised address and data width (default 32-bit)
+- Independent AW and W channel capture, then a single APB write
+- APB setup and access phases with `PREADY` wait states
+- `PSTRB` passed through from `WSTRB`
+- `PSLVERR` mapped to AXI `BRESP`/`RRESP` = `2'b10`
+- Writes take priority when a read and a write arrive together
 
-## Project Structure
+## FSM
 
-AXI4-Lite-to-APB-Bridge/
-├── rtl/
-│   └── axi_apb_bridge.sv
-├── tb/
-│   └── tb_axi_apb.sv
-├── sim/
-│   ├── axi_apb.vcd
-│   ├── axi_apb_synth.v
-│   ├── axi_apb_schematic.dot
-│   └── axi_apb_schematic.png
-└── README.md
+`IDLE → WRITE_SETUP → WRITE_ACCESS → WRITE_RESP → IDLE`
+`IDLE → READ_SETUP → READ_ACCESS → READ_RESP → IDLE`
 
-## Architecture
+## Files
 
-AXI4-Lite Master
-        |
-        v
-+----------------------+
-|  AXI4-Lite to APB    |
-|       Bridge         |
-+----------------------+
-        |
-        v
-    APB Interface
-        |
-        v
-      APB Slave
+| File | Description |
+|---|---|
+| `axi_apb_bridge.sv` | Bridge RTL |
+| `tb_axi_apb.sv` | Testbench with a simple APB slave model |
+| `axi_apb.vcd` | Simulation waveform |
+| `axi_apb_schematic.dot`, `axi_apb_schematic.png` | Yosys RTL schematic |
 
-## Simulation
+## Run it
 
-The design was simulated using Icarus Verilog.
+```bash
+iverilog -g2012 -o axi_apb_sim axi_apb_bridge.sv tb_axi_apb.sv
+vvp axi_apb_sim
+gtkwave axi_apb.vcd
+```
 
-### Compile
+Expected output:
 
-iverilog -g2012 -o sim/axi_apb_sim rtl/axi_apb_bridge.sv tb/tb_axi_apb.sv
-
-### Run
-
-vvp sim/axi_apb_sim
-
-### Simulation Result
-
+```text
 AXI WRITE COMPLETE
 Write Address = 00001000
 Write Data    = deadbeef
@@ -75,55 +47,24 @@ Read Data     = 12345678
 Read Response = 00
 
 READ TEST: PASS
+```
 
-======================================
-AXI4-Lite to APB Bridge Test Complete
-======================================
+## Synthesis
 
-## Waveform Verification
-
-The generated VCD waveform was verified using GTKWave.
-
-gtkwave sim/axi_apb.vcd
-
-The waveform verifies AXI4-Lite transactions and the corresponding APB setup and access phases.
-
-## Yosys Synthesis
-
-The RTL was checked and synthesized using Yosys.
-
-read_verilog -sv rtl/axi_apb_bridge.sv
+```text
+read_verilog -sv axi_apb_bridge.sv
 prep -top axi_apb_bridge
-write_verilog -noattr sim/axi_apb_synth.v
+check            # Found and reported 0 problems
+show -format dot -prefix axi_apb_schematic
+```
 
-Yosys completed the design check with:
+![RTL schematic](axi_apb_schematic.png)
 
-Found and reported 0 problems
+## Tools
 
-## RTL Schematic
+SystemVerilog, Icarus Verilog, GTKWave, Yosys, Graphviz
 
-The RTL schematic was generated using Yosys and Graphviz.
+## Author
 
-Generated file:
-
-sim/axi_apb_schematic.png
-
-## Tools Used
-
-- SystemVerilog
-- Icarus Verilog
-- GTKWave
-- Yosys
-- Graphviz
-
-## Project Status
-
-Completed
-
-- RTL Design
-- Testbench
-- Functional Simulation
-- Waveform Verification
-- Yosys Synthesis
-- Synthesized Netlist
-- RTL Schematic                                                                                                           
+**Rahul Dayanand Gunari**, B.E. Electronics & Communication, Sri Venkateshwara College of Engineering, Bengaluru
+[GitHub](https://github.com/gunarirahuld-afk) · gunarirahuld@gmail.com

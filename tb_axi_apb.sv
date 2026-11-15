@@ -85,7 +85,7 @@ module tb_axi_apb;
     always #5 clk = ~clk;
 
     initial begin
-        $dumpfile("C:/VLSI/AXI_APB_Project/sim/axi_apb.vcd");
+        $dumpfile("axi_apb.vcd");
         $dumpvars(0, tb_axi_apb);
     end
 
