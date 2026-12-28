@@ -89,6 +89,11 @@ module tb_axi_apb;
         $dumpvars(0, tb_axi_apb);
     end
 
+    initial begin
+        #100000;
+        $fatal(1, "Timed out waiting for AXI/APB transactions");
+    end
+
     always @(posedge clk) begin
         if (psel && penable)
             pready <= 1'b1;
@@ -151,6 +156,8 @@ module tb_axi_apb;
         $display("Write Address = %h", s_axi_awaddr);
         $display("Write Data    = %h", s_axi_wdata);
         $display("Write Response = %b", s_axi_bresp);
+        if (s_axi_bresp !== 2'b00)
+            $fatal(1, "Write response failed: %b", s_axi_bresp);
 
         s_axi_bready <= 1'b1;
 
@@ -177,11 +184,13 @@ module tb_axi_apb;
         $display("Read Address  = %h", s_axi_araddr);
         $display("Read Data     = %h", s_axi_rdata);
         $display("Read Response = %b", s_axi_rresp);
+        if (s_axi_rresp !== 2'b00)
+            $fatal(1, "Read response failed: %b", s_axi_rresp);
 
         if (s_axi_rdata == 32'h12345678)
             $display("READ TEST: PASS");
         else
-            $display("READ TEST: FAIL");
+            $fatal(1, "Read data mismatch: got %h, expected 12345678", s_axi_rdata);
 
         s_axi_rready <= 1'b1;
 
